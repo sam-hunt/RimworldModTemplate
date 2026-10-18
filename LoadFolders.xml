@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
+    <!-- This file ships to players. The comments below are template guidance: before a
+         mod's first release, strip them and move whatever still applies into its
+         CLAUDE.md, leaving only the load roots it actually uses. -->
     <!-- 1.7 only: the assembly targets net10 for the Waylith runtime and cannot load on
          1.6's Mono, so no earlier version block exists. That does not make 1.6 skip the
          mod: with no block at or below its version and no <default>, the game (1.6.4871
