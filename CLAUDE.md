@@ -54,7 +54,11 @@ atomically.
 - **One manifest, one place:** the `_ModFiles` ItemGroup in the `StageMod` target of
   `Source/1.7/MyRimWorldMod.csproj` — see that target's comments for how it globs and what it
   excludes. It is generic over folders, so a new `1.7/` or `Sounds/` needs no build change; only a
-  brand-new *file type* does. Local deploy and CI release both call it, so they can't drift.
+  brand-new *file type* does. Local deploy and CI release both call it, so they can't drift. After
+  the copy it rewrites every staged `.xml` without its comments (the inline `StripXmlComments`
+  task beside it); the repo files are untouched, so anything that reads XML from disk reads the
+  repo and only the game boots the stripped copy. The Steam upload is this same local deploy, so
+  it ships stripped too.
 - **Stop hook (`.claude/hooks/sync-mod.sh`):** rebuilds+redeploys after a Claude turn when
   mod-relevant files changed, logs to `$TMPDIR/<repo-folder-name>-build.log`. Tracked and wired
   by the tracked `.claude/settings.json`, so a mod created from this template gets it for free.
