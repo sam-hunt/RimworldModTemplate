@@ -112,6 +112,9 @@ CHANGELOG.md     - Keep a Changelog format; load-bearing for releases (see below
   method at `PatchAll` time; a mismatch is a startup `HarmonyException` ("Unrelated classes
   cannot describe the same non-null object"), so the boot log is the proof for every patch.
 - XML Defs define game objects; Patches modify existing Defs via XPath
+- **Mod settings windows follow `Source/1.7/Settings/CLAUDE.md`** (gated rows, forced values,
+  requirement suffixes, coloured mod names). Read it before writing the first settings row: the
+  file only loads on its own once something in that folder is read.
 - **Warnings are build errors.** The csproj sets `TreatWarningsAsErrors`, so every compiler and
   analyzer warning fails the build. `.editorconfig` severities at `warning` block the build;
   `suggestion` is IDE-only.
