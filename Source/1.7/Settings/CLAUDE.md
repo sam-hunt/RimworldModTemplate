@@ -41,15 +41,19 @@ Settled per name. Add a line when the maintainer colours a new name.
 
 | Name | Colour | Notes |
 |---|---|---|
-| Royalty | its `ExpansionDef.primaryColor`, (179, 179, 125) | The DLC badge fill. Core ships every ExpansionDef whether or not the DLC is owned, so `ModLister.GetExpansionWithIdentifier(ModContentPack.RoyaltyModPackageId)` resolves with the DLC absent, and its `label` is the vanilla-localized name. |
+| Core (the base game, as a group header) | `ColorLibrary.LightBrown` | Hand-picked; its ExpansionDef has no colour. |
+| Royalty | `ColorLibrary.Gold` | Hand-picked over the badge fill in its `ExpansionDef.primaryColor`, (179, 179, 125), which reads dull. |
 | Odyssey | `ColorLibrary.LightPurple` | Its `primaryColor` is white, so it is hand-picked (ToxinWarcasket's precedent). |
 | Vanilla Textures Expanded | `ColorLibrary.LightOrange` | No colour identity of its own; warm orange was the pick. |
 | Vanilla Factions Expanded - Pirates | `ColorLibrary.Rose` | Muted red, a first cut. |
 | Vanilla Races Expanded - Waster | `ColorLibrary.LightGreen` | ToxinWarcasket. |
 
-A DLC whose badge fill is not white can use its `primaryColor` the same way (Ideology's is
-(179, 125, 125), Biotech's (125, 179, 179)); Anomaly's (58, 62, 41) is too dark to read and needs
-a hand pick. Neither has been decided yet.
+Ideology, Biotech and Anomaly have not been decided; their badge fills ((179, 125, 125),
+(125, 179, 179), (58, 62, 41)) are all too muted or dark to use as-is. A DLC's localized name does
+come from its ExpansionDef, which Core ships whether or not the DLC is owned, but look it up by
+comparing `linkedMod` case-insensitively: `ModLister.GetExpansionWithIdentifier` compares exactly,
+and `linkedMod` is `Ludeon.RimWorld.Royalty` while `ModContentPack.RoyaltyModPackageId` is
+lowercase, so the vanilla lookup silently returns null for every DLC.
 
 ## Grouped def rows
 
