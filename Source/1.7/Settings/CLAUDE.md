@@ -41,13 +41,13 @@ Settled per name. Add a line when the maintainer colours a new name.
 
 | Name | Colour | Notes |
 |---|---|---|
-| Core (the base game, as a group header) | `ColorLibrary.LightBrown` | Hand-picked; its ExpansionDef has no colour. |
+| Core (the base game, as a group header) | none (default text colour) | Not an optional integration. LightBrown was tried; with the DLC and mod colours beside it the window read as too many colours. |
 | Royalty | `ColorLibrary.Gold` | Hand-picked over the badge fill in its `ExpansionDef.primaryColor`, (179, 179, 125), which reads dull. |
 | Odyssey | `ColorLibrary.LightPurple` | Its `primaryColor` is white, so it is hand-picked (ToxinWarcasket's precedent). |
 | Vanilla Textures Expanded | `ColorLibrary.LightOrange` | No colour identity of its own; warm orange was the pick. |
 | Vanilla Factions Expanded - Pirates | `ColorLibrary.Rose` | Muted red, a first cut. |
 | Vanilla Races Expanded - Waster | `ColorLibrary.LightGreen` | ToxinWarcasket. |
-| Unique Melee Weapons (the mod itself, as a group header) | `ColorLibrary.Yellow` | The bright yellow of its Workshop preview art; the maintainer's pick (UniqueMeleeWeapons, Traits section). |
+| Unique Melee Weapons (the mod itself, as a group header) | none (default text colour) | Same reason as Core; the preview art's yellow was tried and dropped. |
 
 Ideology, Biotech and Anomaly have not been decided; their badge fills ((179, 125, 125),
 (125, 179, 179), (58, 62, 41)) are all too muted or dark to use as-is. A DLC's localized name does
