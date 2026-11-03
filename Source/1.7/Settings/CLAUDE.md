@@ -47,6 +47,7 @@ Settled per name. Add a line when the maintainer colours a new name.
 | Vanilla Textures Expanded | `ColorLibrary.LightOrange` | No colour identity of its own; warm orange was the pick. |
 | Vanilla Factions Expanded - Pirates | `ColorLibrary.Rose` | Muted red, a first cut. |
 | Vanilla Races Expanded - Waster | `ColorLibrary.LightGreen` | ToxinWarcasket. |
+| Unique Melee Weapons (the mod itself, as a group header) | `ColorLibrary.Yellow` | The bright yellow of its Workshop preview art; the maintainer's pick (UniqueMeleeWeapons, Traits section). |
 
 Ideology, Biotech and Anomaly have not been decided; their badge fills ((179, 125, 125),
 (125, 179, 179), (58, 62, 41)) are all too muted or dark to use as-is. A DLC's localized name does
