@@ -59,15 +59,27 @@ lowercase, so the vanilla lookup silently returns null for every DLC.
 
 A section whose rows come from defs (one checkbox per weapon, per trait, per xenotype) cannot
 label a row for a def that is not loaded. Group the rows an optional mod or DLC owns under a
-header for that mod, drawn as a tri-state checkbox derived from its members (on when every member
-is enabled, off when none, partial otherwise, as XenogermTraderStock's category rows do) with the
-member rows indented beneath it. The header is never separate state: a click writes every member.
-While the mod is missing the header has no members, so it shows off, which is rule 2's forced
-value for free; draw it disabled and greyed with the "(requires X)" suffix, and nothing beneath
-it. `Widgets.CheckboxMulti` has no disabled parameter, so the header draws its own label and box
-and skips the click handling when locked. The group membership is a static table of defNames in
-C#, keyed by packageId (the defs cannot say which load root shipped them, and the table must
-exist with the mod absent); it is one more place package ids must agree.
+header for that mod, labelled with the mod's bare coloured name (the section header above already
+says what the rows are, so no "X weapons"), drawn as a tri-state checkbox derived from its members
+(on when every member is enabled, off when none, partial otherwise, as XenogermTraderStock's
+category rows do). Indent in two steps: the header one step under the section, the member rows
+one step further, so the groups read as sub-blocks. The header is never separate state: a click
+writes every member. While the mod is missing the header has no members, so it shows off, which
+is rule 2's forced value for free; draw it disabled and greyed with a "(not active)" suffix (the
+label already names the requirement, so rule 1's "(requires X)" would repeat X), and nothing
+beneath it. `Widgets.CheckboxMulti` has no disabled parameter, so the header draws its own label
+and box and skips the click handling when locked. The group membership is a static table of
+defNames in C#, keyed by packageId (the defs cannot say which load root shipped them, and the
+table must exist with the mod absent); it is one more place package ids must agree.
+
+Member rows pass `paintable: true` to `Widgets.CheckboxLabeled` (vanilla's click-and-drag
+painting, the Animals tab's behaviour: a drag sets every paintable row it crosses to the first
+row's new value until the button is released). The header is not paintable: a drag crossing it
+on the way down a list would otherwise switch the whole group, including rows the drag never
+reached. A def row's tooltip leads with the def itself (label, description, and for a trait the
+same effect and stat lines its info-card block shows) before the setting's own explanation, so
+the player can judge what they are switching off; build it lazily through a `Func<string>`
+`TipSignal` rather than rendering every row's text every frame.
 
 The reference implementation is UniqueMeleeWeapons (`Source/1.6/Core/ModIntegrations.cs` for the
 table and the name/colour/active lookups, `Core/Settings/Settings_Weapons.cs` and
