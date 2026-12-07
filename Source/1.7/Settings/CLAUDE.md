@@ -48,9 +48,11 @@ Settled per name. Add a line when the maintainer colours a new name.
 | Vanilla Factions Expanded - Pirates | `ColorLibrary.Rose` | Muted red, a first cut. |
 | Vanilla Races Expanded - Waster | `ColorLibrary.LightGreen` | ToxinWarcasket. |
 | Unique Melee Weapons (the mod itself, as a group header) | none (default text colour) | Same reason as Core; the preview art's yellow was tried and dropped. |
+| Ideology | `ColorLibrary.Salmon` | A readable red-orange over its badge fill, (179, 125, 125), which is too muted for text. First used by Unique Weapons Unbound. |
+| Vanilla Skills Expanded | `ColorLibrary.Yellow` | The yellow of its preview art. Unique Weapons Unbound. |
 
-Ideology, Biotech and Anomaly have not been decided; their badge fills ((179, 125, 125),
-(125, 179, 179), (58, 62, 41)) are all too muted or dark to use as-is. A DLC's localized name does
+Biotech and Anomaly have not been decided; their badge fills ((125, 179, 179), (58, 62, 41)) are
+too muted or dark to use as-is. A DLC's localized name does
 come from its ExpansionDef, which Core ships whether or not the DLC is owned, but look it up by
 comparing `linkedMod` case-insensitively: `ModLister.GetExpansionWithIdentifier` compares exactly,
 and `linkedMod` is `Ludeon.RimWorld.Royalty` while `ModContentPack.RoyaltyModPackageId` is
