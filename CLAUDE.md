@@ -82,6 +82,7 @@ Textures/        - Art (version-independent, loaded via the "/" root; no Common/
   Assemblies/    - Compiled DLLs (build output, gitignored)
   Defs/          - XML definitions (ThingDefs, etc.)
   Patches/       - XML patches to modify base game/other mods
+  Shaders/       - GLSL shader sources, once the mod has one (see RimWorld Modding Context)
 Source/1.7/      - C# source code targeting net10.0
 LoadFolders.xml  - Tells RimWorld which folders to load per game version
 CHANGELOG.md     - Keep a Changelog format; load-bearing for releases (see below)
@@ -114,6 +115,12 @@ CHANGELOG.md     - Keep a Changelog format; load-bearing for releases (see below
   method at `PatchAll` time; a mismatch is a startup `HarmonyException` ("Unrelated classes
   cannot describe the same non-null object"), so the boot log is the proof for every patch.
 - XML Defs define game objects; Patches modify existing Defs via XPath
+- **Shaders:** a shader is a GLSL file in a load root's `Shaders/` folder (`1.7/Shaders/`) plus
+  a `ShaderDef` naming it. Give every shader file the mod's def prefix, includes too: the game
+  finds shader sources by bare file name across all mods, mod folders before its own, so an
+  unprefixed name could shadow a vanilla shader for every mod. They compile on the player's
+  machine on first use, so the only proof a shader builds is a run of the game that draws it
+  with no shader error in the log.
 - **Mod settings windows follow `Source/1.7/Settings/CLAUDE.md`** (gated rows, forced values,
   requirement suffixes, coloured mod names). Read it before writing the first settings row: the
   file only loads on its own once something in that folder is read.
