@@ -41,7 +41,7 @@ existing. Debug builds go to the default `bin/` and never deploy — only Releas
 
 **Package pins.** `Krafs.Rimworld.Ref` and `Lib.Harmony` are pinned to exact versions; a pin that
 is a pre-release carries a `PRE-RELEASE PIN` marker in the csproj comment and must be bumped to
-the final before the pinning branch merges to `main`.
+the final before a stable release (a release candidate may ship on it).
 
 **WSL setup:** `RIMWORLD_PATH` in `~/.bashrc` pointing at the Windows install, e.g.
 `/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld`.
