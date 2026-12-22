@@ -25,10 +25,12 @@
        The build compiles against the published reference assemblies, never the local
        install, so local and CI builds reference the same bits; the local game is only
        the deploy target (below) and the decompile target (CLAUDE.md "Debugging"). The
-       package's ref/net10.0/ carries the whole flat 1.7 install set: Assembly-CSharp,
-       UnityStubs and Waylith, plus UnityEngine.* facades that type-forward onto
-       UnityStubs (so code written against UnityEngine namespaces, and other mods' DLLs
-       whose signatures name UnityEngine.CoreModule types, resolve at compile time).
+       package's ref/net10.0/ mirrors the flat 1.7 install set: Assembly-CSharp,
+       UnityStubs (the UnityEngine namespaces live there, so `using UnityEngine;` code
+       compiles straight off it) and the Waylith assemblies; there are no UnityEngine.*
+       facade assemblies, in the package or in the install. Another mod's net472 DLL
+       whose signatures name UnityEngine.CoreModule types therefore has nothing to
+       resolve against at compile time: reference that mod's net10 1.7/Assemblies/ build.
        Pinned to an exact build: the game moves between unstable builds and a floating
        version would move the API underneath a build without a commit here.
        PRE-RELEASE PIN: 1.7.4977-alpha.1 tracks the Steam unstable branch; bump to the

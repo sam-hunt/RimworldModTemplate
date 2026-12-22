@@ -94,9 +94,11 @@ CHANGELOG.md     - Keep a Changelog format; load-bearing for releases (see below
   `using UnityEngine;` code reads as before. The Unity-null rules below still apply: the stub
   `Object` keeps the overloaded `==`, and the Unity analyzers still enforce them (verified, see
   the csproj).
-- References the RimWorld API through the `Krafs.Rimworld.Ref` package (see the csproj header),
-  whose `UnityEngine.*` assemblies are type-forwarding facades onto UnityStubs, so another mod's
-  DLL whose signatures name `UnityEngine.CoreModule` types also resolves at compile time.
+- References the RimWorld API through the `Krafs.Rimworld.Ref` package (see the csproj header).
+  It mirrors the flat install: the `UnityEngine` namespaces live in `UnityStubs.dll`, and there
+  are no `UnityEngine.*` facade assemblies. A mod that references another mod's DLL must
+  reference that mod's net10 `1.7/Assemblies/` build: a net472 DLL's `UnityEngine.CoreModule`
+  signatures have nothing to resolve against at compile time.
 - Uses `Verse` namespace for core modding APIs
 - `[StaticConstructorOnStartup]` attribute triggers code at game startup
 - Mod-shipped textures die on an in-process play-data reload (a main-menu language switch):
