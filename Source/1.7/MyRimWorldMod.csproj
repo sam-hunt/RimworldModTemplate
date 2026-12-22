@@ -31,12 +31,10 @@
        facade assemblies, in the package or in the install. Another mod's net472 DLL
        whose signatures name UnityEngine.CoreModule types therefore has nothing to
        resolve against at compile time: reference that mod's net10 1.7/Assemblies/ build.
-       Pinned to an exact build: the game moves between unstable builds and a floating
-       version would move the API underneath a build without a commit here.
-       PRE-RELEASE PIN: 1.7.4977-alpha.1 tracks the Steam unstable branch; bump to the
-       first stable 1.7 package before this branch merges to main. -->
+       Pinned to an exact build: the game moves between builds and a floating version
+       would move the API underneath a build without a commit here. -->
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4977-alpha.1" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
   </ItemGroup>
 
   <!-- ===== RimWorld install: deploy target only =====
