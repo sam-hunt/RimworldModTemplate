@@ -40,11 +40,12 @@ existing. Debug builds go to the default `bin/` and never deploy — only Releas
 `1.7/Assemblies/` and the Mods folder.
 
 **Package pins.** `Krafs.Rimworld.Ref` and `Lib.Harmony` are pinned to exact versions.
-`Lib.Harmony` is always the build the Steam Workshop's Harmony mod ships as its latest, release
-candidate or not: that mod's DLL is what runs, so re-pin whenever it updates (the csproj comment
-says where to read its build). A `Krafs.Rimworld.Ref` pin that is a pre-release carries a
-`PRE-RELEASE PIN` marker in the csproj comment and must be bumped to the final before a stable
-release (a release candidate may ship on it).
+`Lib.Harmony` is always the build the Steam Workshop's Harmony mod ships for the game version a
+csproj targets (its `1.7/Assemblies/` here), release candidate or not: that mod's DLL is what runs,
+so re-pin whenever it updates (the csproj comment says where to read its build). A
+`Krafs.Rimworld.Ref` pin that is a pre-release carries a `PRE-RELEASE PIN` marker in the csproj
+comment and must be bumped to the final before a stable release (a release candidate may ship on
+it).
 
 **WSL setup:** `RIMWORLD_PATH` in `~/.bashrc` pointing at the Windows install, e.g.
 `/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld`.
